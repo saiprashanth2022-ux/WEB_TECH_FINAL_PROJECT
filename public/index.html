@@ -1,0 +1,1462 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Lost & Found | SAI University</title>
+
+    <!-- Inter font for consistent website typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* ======================================
+           GLOBAL WEBSITE TYPOGRAPHY
+        ====================================== */
+
+        html,
+        body,
+        body *,
+        button,
+        input,
+        select,
+        textarea {
+            font-family: "Inter", Arial, sans-serif !important;
+        }
+
+        body {
+            letter-spacing: -0.1px;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-weight: 700;
+            letter-spacing: -0.6px;
+        }
+
+        /* Hide the entire public landing page after login */
+        body:has(#portalContent:not([hidden])) .landing-page,
+        body:has(#portalContent:not([hidden])) .landing-features,
+        body:has(#portalContent:not([hidden])) .landing-bottom {
+            display: none !important;
+        }
+
+        /* Hide public landing sections on authentication screens */
+        body:has(#authSection:not([hidden])) .landing-page,
+        body:has(#authSection:not([hidden])) .landing-features,
+        body:has(#authSection:not([hidden])) .landing-bottom {
+            display: none !important;
+        }
+
+        /* Circular profile avatar */
+        .nav-auth .profile-btn {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            padding: 0;
+            margin: 0;
+
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+
+            border-radius: 50%;
+            border: 1px solid #80648D;
+
+            background: #493650;
+
+            color: #F4EEF7;
+            font-family: "Inter", Arial, sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+            transition: 0.25s ease;
+        }
+
+        .nav-auth .profile-btn:hover {
+            transform: translateY(-2px) scale(1.05);
+            border-color: #D4FF3F;
+            box-shadow: 0 0 14px rgba(212, 255, 63, 0.14);
+            background: #594260;
+        }
+
+        #profileInitials {
+            display: block;
+            line-height: 1;
+        }
+
+        /* Avatar spacing in navigation */
+        .nav-auth {
+            align-items: center;
+        }
+
+        /* Responsive avatar */
+        @media (max-width: 600px) {
+            .nav-auth .profile-btn {
+                width: 39px;
+                height: 39px;
+                min-width: 39px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="main-nav">
+
+        <div class="nav-brand">
+
+            <img
+                src="assets/sai-university-emblem.png"
+                alt="SAI University emblem"
+                class="university-logo"
+            >
+
+            <h2>Campus Lost & Found</h2>
+
+        </div>
+
+        <div class="nav-links">
+
+            <a href="#home">Home</a>
+            <a href="#lostItems">Lost Items</a>
+            <a href="#foundItems">Found Items</a>
+
+            <a href="#studentDashboard" id="studentDashboardLink" hidden>
+                My Dashboard
+            </a>
+
+            <a href="#adminDashboard" id="adminDashboardLink" hidden>
+                Admin Dashboard
+            </a>
+
+        </div>
+
+        <div class="nav-auth">
+
+            <button
+                type="button"
+                id="profileBtn"
+                class="profile-btn"
+                title="My Profile"
+                aria-label="Open my profile"
+                hidden
+            >
+                <span id="profileInitials">U</span>
+            </button>
+
+            <button type="button" id="navLoginBtn" class="nav-login">
+                Login
+            </button>
+
+            <button type="button" id="navRegisterBtn" class="nav-register">
+                Register
+            </button>
+
+            <button type="button" id="logoutBtn" class="nav-logout" hidden>
+                Logout
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- PUBLIC LANDING PAGE -->
+    <section class="landing-page" id="landingPage">
+
+        <div class="landing-content">
+
+            <div class="landing-badge">
+                YOUR CAMPUS. YOUR COMMUNITY.
+            </div>
+
+            <h1>
+                Lost Something?
+                <br>
+                <span>We'll Help You Find It.</span>
+            </h1>
+
+            <p>
+                Misplaced something on campus? Found an item that belongs
+                to someone else? Our Campus Lost & Found Portal helps
+                students reconnect with their belongings through a
+                simple and secure platform.
+            </p>
+
+            <div class="landing-actions">
+
+                <button
+                    type="button"
+                    class="landing-primary"
+                    id="landingGetStarted"
+                >
+                    Get Started →
+                </button>
+
+                <button
+                    type="button"
+                    class="landing-secondary"
+                    id="landingExplore"
+                >
+                    Explore Features
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="landing-visual">
+
+            <div class="landing-orbit"></div>
+
+            <div class="landing-symbol">
+                🔎
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+    <section class="landing-features" id="landingFeatures">
+
+        <div class="landing-features-heading">
+
+            <span class="section-eyebrow">
+                SIMPLE. SAFE. STUDENT-FRIENDLY.
+            </span>
+
+            <h2>How It Works</h2>
+
+            <p>
+                Three simple steps to help belongings find their way home.
+            </p>
+
+        </div>
+
+        <div class="landing-feature-grid">
+
+            <article class="landing-feature-card">
+
+                <div class="landing-feature-top">
+                    <span class="landing-feature-icon">📢</span>
+                    <span class="feature-number">01</span>
+                </div>
+
+                <h3>Report Lost Items</h3>
+
+                <p>
+                    Lost something on campus? Share its details, description
+                    and last known location so others can help identify it.
+                </p>
+
+            </article>
+
+            <article class="landing-feature-card">
+
+                <div class="landing-feature-top">
+                    <span class="landing-feature-icon">🎒</span>
+                    <span class="feature-number">02</span>
+                </div>
+
+                <h3>Report Found Items</h3>
+
+                <p>
+                    Found an item? Submit its details and help its rightful
+                    owner discover that it has been found.
+                </p>
+
+            </article>
+
+            <article class="landing-feature-card">
+
+                <div class="landing-feature-top">
+                    <span class="landing-feature-icon">🤝</span>
+                    <span class="feature-number">03</span>
+                </div>
+
+                <h3>Reconnect Safely</h3>
+
+                <p>
+                    Submit a claim and follow the approval process.
+                    Contact details are shared only after the required
+                    consent is given.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- LANDING PAGE CALL TO ACTION -->
+    <section class="landing-bottom">
+
+        <div>
+
+            <span class="section-eyebrow">
+                A LITTLE HELP GOES A LONG WAY
+            </span>
+
+            <h2>Let's Reunite People With Their Belongings.</h2>
+
+            <p>
+                Be a part of a campus community that looks out for one another.
+            </p>
+
+        </div>
+
+        <button
+            type="button"
+            id="landingGetStartedBottom"
+            class="cta-button"
+        >
+            Join the Community →
+        </button>
+
+    </section>
+
+
+    
+<!-- AUTHENTICATION -->
+<section class="auth-section" id="authSection" hidden>
+
+    <div class="auth-container">
+
+        <button
+            type="button"
+            class="auth-back-btn"
+            id="backToHome"
+        >
+            ← Back to Home
+        </button>
+
+        <div class="auth-heading">
+            <span class="section-eyebrow">
+                SAI UNIVERSITY COMMUNITY
+            </span>
+
+            <h1>Welcome to Campus Lost & Found</h1>
+
+            <p>
+                Sign in or create an account to connect with your campus community.
+            </p>
+        </div>
+
+        <!-- LOGIN CARD -->
+        <div class="auth-card" id="loginCard">
+
+            <h2>Student Login</h2>
+
+            <p class="auth-subtitle">
+                Welcome back! Sign in to continue.
+            </p>
+
+            <form id="loginForm">
+
+                <label for="loginEmail">College Email</label>
+
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Enter your college email"
+                    required
+                >
+
+                <label for="loginPassword">Password</label>
+
+                <div class="password-input-wrapper">
+
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        id="toggleLoginPassword"
+                        aria-label="Show password"
+                        title="Show password"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
+
+                </div>
+
+                <button type="submit" id="loginSubmitBtn">
+                    Login
+                </button>
+
+                <p id="loginMessage" class="auth-message"></p>
+
+            </form>
+
+           <p class="auth-switch">
+    <a href="#" id="showForgotPassword">Forgot Password?</a>
+</p>
+
+<p class="auth-switch">
+    Don't have an account?
+    <a href="#" id="showRegister">Create Account</a>
+</p>
+        </div>
+
+        <!-- FORGOT PASSWORD CARD -->
+<div class="auth-card" id="forgotPasswordCard" hidden>
+
+    <h2>Forgot Password?</h2>
+
+    <p class="auth-subtitle">
+        Enter your college email to receive a password reset link.
+    </p>
+
+    <form id="forgotPasswordForm">
+
+        <label for="forgotPasswordEmail">College Email</label>
+
+        <input
+            type="email"
+            id="forgotPasswordEmail"
+            placeholder="Enter your college email"
+            required
+        >
+
+        <button type="submit" id="forgotPasswordSubmitBtn">
+            Send Reset Link
+        </button>
+
+        <p id="forgotPasswordMessage" class="auth-message"></p>
+
+    </form>
+
+    <p class="auth-switch">
+        <a href="#" id="backToLoginFromForgot">Back to Login</a>
+    </p>
+
+</div>
+
+<!-- RESET PASSWORD CARD -->
+<div class="auth-card" id="resetPasswordCard" hidden>
+
+    <h2>Reset Password</h2>
+
+    <p class="auth-subtitle">
+        Create a new password for your account.
+    </p>
+
+    <form id="resetPasswordForm">
+
+        <label for="resetPassword">New Password</label>
+
+        <input
+            type="password"
+            id="resetPassword"
+            placeholder="Enter your new password"
+            minlength="8"
+            required
+        >
+
+        <label for="confirmResetPassword">Confirm New Password</label>
+
+        <input
+            type="password"
+            id="confirmResetPassword"
+            placeholder="Confirm your new password"
+            minlength="8"
+            required
+        >
+
+        <button type="submit" id="resetPasswordSubmitBtn">
+            Reset Password
+        </button>
+
+        <p id="resetPasswordMessage" class="auth-message"></p>
+
+    </form>
+
+    <p class="auth-switch">
+        <a href="#" id="backToLoginFromReset">Back to Login</a>
+    </p>
+
+</div>
+
+        <!-- REGISTRATION CARD -->
+        <div class="auth-card" id="registerCard" hidden>
+
+            <h2>Student Registration</h2>
+
+            <p class="auth-subtitle">
+                Create your campus account.
+            </p>
+
+            <form id="registerForm">
+
+                <!-- NAME -->
+                <label for="registerName">Full Name</label>
+
+                <input
+                    type="text"
+                    id="registerName"
+                    maxlength="100"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+                <!-- EMAIL -->
+                <label for="registerEmail">College Email</label>
+
+                <input
+                    type="email"
+                    id="registerEmail"
+                    placeholder="Enter your college email"
+                    required
+                >
+
+                <!-- PRN -->
+                <label for="registerPRN">PRN</label>
+
+                <input
+                    type="text"
+                    id="registerPRN"
+                    placeholder="Enter your PRN"
+                    required
+                >
+
+                <!-- PHONE -->
+                <label for="registerPhone">Phone Number</label>
+
+                <input
+                    type="tel"
+                    id="registerPhone"
+                    placeholder="Enter your 10-digit phone number"
+                    pattern="[6-9][0-9]{9}"
+                    maxlength="10"
+                    inputmode="numeric"
+                    title="Enter a valid 10-digit Indian phone number"
+                    required
+                >
+
+                <!-- GENDER -->
+                <label>Gender</label>
+
+                <div class="gender-options">
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="registerGender"
+                            value="Male"
+                            required
+                        >
+                        Male
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="registerGender"
+                            value="Female"
+                        >
+                        Female
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="registerGender"
+                            value="Other"
+                        >
+                        Other
+                    </label>
+
+                </div>
+
+                <!-- YEAR -->
+                <label for="registerYear">Year of Study</label>
+
+                <select id="registerYear" required>
+                    <option value="">Select Year</option>
+                    <option value="1">1st Year</option>
+                    <option value="2">2nd Year</option>
+                    <option value="3">3rd Year</option>
+                    <option value="4">4th Year</option>
+                </select>
+
+                <!-- SECTION -->
+                <label for="registerSection">Section</label>
+
+                <input
+                    type="number"
+                    id="registerSection"
+                    min="1"
+                    step="1"
+                    placeholder="Enter your section"
+                    required
+                >
+
+                <!-- COURSE -->
+                <label for="registerCourse">Course</label>
+
+                <select id="registerCourse" required>
+                    <option value="">Select your course</option>
+                    <option value="CDS">CDS</option>
+                    <option value="AIHS">AIHS</option>
+                    <option value="AI">AI</option>
+                    <option value="LAW">LAW</option>
+                    <option value="BUSINESS">BUSINESS</option>
+                    <option value="ARTS AND SCIENCE">ARTS AND SCIENCE</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <!-- OTHER COURSE -->
+                <div id="registerOtherCourseContainer" hidden>
+
+                    <label for="registerOtherCourse">
+                        Specify Your Course
+                    </label>
+
+                    <input
+                        type="text"
+                        id="registerOtherCourse"
+                        placeholder="Enter your course name"
+                    >
+
+                </div>
+
+                <!-- PASSWORD -->
+                <label for="registerPassword">Password</label>
+
+                <div class="password-input-wrapper">
+
+                    <input
+                        type="password"
+                        id="registerPassword"
+                        placeholder="Create a password (minimum 8 characters)"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        id="toggleRegisterPassword"
+                        aria-label="Show password"
+                        title="Show password"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
+
+                </div>
+
+                <button type="submit" id="registerSubmitBtn">
+                    Create Account
+                </button>
+
+                <p id="registerMessage" class="auth-message"></p>
+
+            </form>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="#" id="showLogin">Login</a>
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- WELCOME POPUP -->
+    <section class="user-section" id="userSection" hidden>
+
+        <button
+            type="button"
+            class="welcome-close"
+            onclick="document.getElementById('userSection').hidden = true"
+            aria-label="Close welcome message"
+        >×</button>
+
+        <h2>Welcome, <span id="loggedInName"></span>!</h2>
+
+        <p>
+            Email: <span id="loggedInEmail"></span>
+        </p>
+
+        <p>
+            Role: <span id="loggedInRole"></span>
+        </p>
+
+        <p>Your campus Lost & Found portal is ready.</p>
+
+    </section>
+
+
+ 
+
+<!-- PROFILE DIALOG -->
+<dialog id="profileDialog" class="profile-dialog">
+
+    <!-- CLOSE ICON -->
+    <button
+        type="button"
+        class="profile-close"
+        onclick="document.getElementById('profileDialog').close()"
+        aria-label="Close profile"
+    >×</button>
+
+    <!-- HEADING -->
+    <div class="profile-heading">
+        <h2>My Profile</h2>
+
+        <button
+            type="button"
+            id="editProfileBtn"
+            class="profile-edit-icon"
+            aria-label="Edit profile"
+            title="Edit Profile"
+        >
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            >
+                <path d="M12 20h9"/>
+                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/>
+            </svg>
+        </button>
+    </div>
+
+   
+<!-- PROFILE VIEW -->
+
+<div id="profileView">
+
+    <div class="profile-section-title">Details</div>
+
+    <div class="profile-detail">
+        <div class="profile-detail-info">
+            <strong>Name</strong>
+            <small>The name associated with your account</small>
+        </div>
+        <span id="profileName">Not available</span>
+    </div>
+
+    <div class="profile-detail">
+        <div class="profile-detail-info">
+            <strong>Email</strong>
+            <small>Your college email address</small>
+        </div>
+        <span id="profileEmail">Not available</span>
+    </div>
+
+    <div class="profile-detail">
+        <div class="profile-detail-info">
+            <strong>PRN</strong>
+            <small>Your university registration number</small>
+        </div>
+        <span id="profilePRN">Not available</span>
+    </div>
+
+    <div class="profile-detail">
+        <div class="profile-detail-info">
+            <strong>Phone</strong>
+            <small>Your contact number</small>
+        </div>
+        <span id="profilePhone">Not available</span>
+    </div>
+
+    <div class="profile-detail">
+        <div class="profile-detail-info">
+            <strong>Gender</strong>
+            <small>Your profile information</small>
+        </div>
+        <span id="profileGender">Not available</span>
+    </div>
+
+    <div class="profile-detail">
+        <div class="profile-detail-info">
+            <strong>Year</strong>
+            <small>Your current year of study</small>
+        </div>
+        <span id="profileYear">Not available</span>
+    </div>
+
+    <div class="profile-detail">
+        <div class="profile-detail-info">
+            <strong>Section</strong>
+            <small>Your academic section</small>
+        </div>
+        <span id="profileSection">Not available</span>
+    </div>
+
+    <div class="profile-detail">
+        <div class="profile-detail-info">
+            <strong>Course</strong>
+            <small>Your enrolled course</small>
+        </div>
+        <span id="profileCourse">Not available</span>
+    </div>
+
+    <div class="profile-detail">
+        <div class="profile-detail-info">
+            <strong>Role</strong>
+            <small>Your portal account role</small>
+        </div>
+        <span id="profileRole">Student</span>
+    </div>
+
+</div>
+
+
+    <!-- PROFILE EDIT FORM -->
+    <form id="editProfileForm" style="display: none;">
+
+        <!-- NAME -->
+        <label for="editProfileName">Full Name</label>
+
+        <input
+            type="text"
+            id="editProfileName"
+            maxlength="100"
+            required
+            placeholder="Enter your name"
+        >
+
+        <!-- PHONE -->
+        <label for="editProfilePhone">Phone Number</label>
+
+        <input
+            type="tel"
+            id="editProfilePhone"
+            pattern="[6-9][0-9]{9}"
+            maxlength="10"
+            inputmode="numeric"
+            required
+            placeholder="Enter your 10-digit phone number"
+            title="Enter a valid 10-digit Indian phone number"
+        >
+
+        <!-- GENDER -->
+        <label>Gender</label>
+
+        <div class="gender-options">
+
+            <label>
+                <input
+                    type="radio"
+                    name="editProfileGender"
+                    value="Male"
+                >
+                Male
+            </label>
+
+            <label>
+                <input
+                    type="radio"
+                    name="editProfileGender"
+                    value="Female"
+                >
+                Female
+            </label>
+
+            <label>
+                <input
+                    type="radio"
+                    name="editProfileGender"
+                    value="Other"
+                >
+                Other
+            </label>
+
+        </div>
+
+        <!-- YEAR -->
+        <label for="editProfileYear">Year of Study</label>
+
+        <select id="editProfileYear" required>
+            <option value="">Select Year</option>
+            <option value="1">1st Year</option>
+            <option value="2">2nd Year</option>
+            <option value="3">3rd Year</option>
+            <option value="4">4th Year</option>
+        </select>
+
+        <!-- SECTION -->
+        <label for="editProfileSection">Section</label>
+
+        <input
+            type="number"
+            id="editProfileSection"
+            min="1"
+            step="1"
+            required
+            placeholder="Enter section number"
+        >
+
+        <!-- COURSE -->
+        <label for="editProfileCourse">Course</label>
+
+        <select id="editProfileCourse" required>
+            <option value="">Select your course</option>
+            <option value="CDS">CDS</option>
+            <option value="AIHS">AIHS</option>
+            <option value="AI">AI</option>
+            <option value="LAW">LAW</option>
+            <option value="BUSINESS">BUSINESS</option>
+            <option value="ARTS AND SCIENCE">ARTS AND SCIENCE</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <!-- OTHER COURSE -->
+        <div id="editOtherCourseContainer" hidden>
+
+            <label for="editProfileOtherCourse">
+                Specify Your Course
+            </label>
+
+            <input
+                type="text"
+                id="editProfileOtherCourse"
+                placeholder="Enter your course name"
+            >
+
+        </div>
+
+        <!-- MESSAGE -->
+        <p id="editProfileMessage" class="auth-message"></p>
+
+        <!-- ACTIONS -->
+        <button
+            type="submit"
+            id="saveProfileBtn"
+        >
+            Save Changes
+        </button>
+
+        <button
+            type="button"
+            id="cancelProfileEditBtn"
+        >
+            Cancel
+        </button>
+
+    </form>
+
+    <!-- CLOSE BUTTON -->
+    <button
+        type="button"
+        id="profileCloseBtn"
+        onclick="document.getElementById('profileDialog').close()"
+    >
+        Close
+    </button>
+
+</dialog>
+
+
+    <!-- MAIN PORTAL -->
+    <main id="portalContent" hidden>
+
+        <!-- PORTAL HERO -->
+        <section class="hero" id="home">
+
+            <span class="section-eyebrow">
+                WELCOME TO YOUR CAMPUS PORTAL
+            </span>
+
+            <h1>Lost Something? Found Something?</h1>
+
+            <p>
+                Your campus community can help reunite you with your belongings.
+            </p>
+
+            <div class="hero-buttons">
+
+                <button
+                    type="button"
+                    class="primary-button"
+                    onclick="showForm('Lost')"
+                >
+                    Report Lost Item
+                </button>
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    onclick="showForm('Found')"
+                >
+                    Report Found Item
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- SEARCH AND FILTERS -->
+        <section class="filter-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-eyebrow">FIND WHAT YOU NEED</span>
+                    <h2>Search Items</h2>
+                </div>
+
+                <p>Search by item name, category or location.</p>
+
+            </div>
+
+            <div class="filter-controls">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search by item name..."
+                >
+
+                <select id="categoryFilter">
+
+                    <option value="">All Categories</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Books">Books</option>
+                    <option value="Clothing">Clothing</option>
+                    <option value="Accessories">Accessories</option>
+                    <option value="Other">Other</option>
+
+                </select>
+
+                <input
+                    type="text"
+                    id="locationFilter"
+                    placeholder="Filter by location..."
+                >
+
+                <button type="button" id="clearFilters">
+                    Clear Filters
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- STUDENT DASHBOARD -->
+        <section class="dashboard-section" id="studentDashboard" hidden>
+
+            <div class="dashboard-heading">
+
+                <span class="section-eyebrow">STUDENT ACCOUNT</span>
+
+                <h1>Student Dashboard</h1>
+
+                <p>
+                    Manage your reports, claims and item recovery activity.
+                </p>
+
+            </div>
+
+            <div class="dashboard-overview">
+
+                <div class="dashboard-card">
+                    <h3>My Reports</h3>
+                    <p id="studentReportCount">0</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>My Claims</h3>
+                    <p id="studentClaimCount">0</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Approved Claims</h3>
+                    <p id="studentApprovedCount">0</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Pending Claims</h3>
+                    <p id="studentPendingCount">0</p>
+                </div>
+
+            </div>
+
+            <div class="dashboard-content">
+
+                <h2>My Reports</h2>
+
+                <div id="studentReportsList" class="dashboard-list">
+                    <p>Your reports will appear here.</p>
+                </div>
+
+            </div>
+
+            <div class="dashboard-content">
+
+                <h2>My Claims</h2>
+
+                <div id="studentClaimsList" class="dashboard-list">
+                    <p>Your claims will appear here.</p>
+                </div>
+
+            </div>
+
+            <div class="dashboard-content">
+
+                <h2>Claims Received</h2>
+
+                <p>
+                    Claims submitted by students for Found items you reported.
+                </p>
+
+                <div id="studentReceivedClaimsList" class="dashboard-list">
+                    <p>
+                        Claims received on your Found items will appear here.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ADMIN DASHBOARD -->
+        <section class="dashboard-section" id="adminDashboard" hidden>
+
+            <div class="dashboard-heading">
+
+                <span class="section-eyebrow">ADMINISTRATION</span>
+
+                <h1>Admin Dashboard</h1>
+
+                <p>
+                    Manage reports and claims submitted by campus users.
+                </p>
+
+            </div>
+
+            <div class="dashboard-overview">
+
+                <div class="dashboard-card">
+                    <h3>Pending Found Reports</h3>
+                    <p id="adminPendingReportCount">0</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Pending Claims</h3>
+                    <p id="adminPendingClaimCount">0</p>
+                </div>
+
+            </div>
+
+            <div class="dashboard-content">
+
+                <h2>Pending Found Reports</h2>
+
+                <div id="adminPendingReportsList" class="dashboard-list">
+                    <p>Pending reports will appear here.</p>
+                </div>
+
+            </div>
+
+            <div class="dashboard-content">
+
+                <h2>Pending Claims</h2>
+
+                <div id="adminPendingClaimsList" class="dashboard-list">
+                    <p>Pending claims will appear here.</p>
+                </div>
+
+            </div>
+
+            <div class="dashboard-content">
+
+                <h2>Claims Received</h2>
+
+                <p>
+                    Claims submitted for Found items reported by your account.
+                </p>
+
+                <div id="adminReceivedClaimsList" class="dashboard-list">
+                    <p>
+                        Claims received on your Found items will appear here.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- REPORT ITEM FORM -->
+        <section class="report-form" id="reportForm" hidden>
+
+            <h2 id="formTitle">Report Item</h2>
+
+            <form id="itemForm">
+
+                <input type="hidden" id="type">
+
+                <input
+                    type="text"
+                    id="itemName"
+                    placeholder="Item Name"
+                    required
+                >
+
+                <select id="category" required>
+
+                    <option value="">Select Category</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Books">Books</option>
+                    <option value="Clothing">Clothing</option>
+                    <option value="Accessories">Accessories</option>
+                    <option value="Other">Other</option>
+
+                </select>
+
+                <textarea
+                    id="description"
+                    placeholder="Item Description"
+                    required
+                ></textarea>
+
+                <input
+                    type="text"
+                    id="location"
+                    placeholder="Location"
+                    required
+                >
+
+                <input type="date" id="date" required>
+
+                <label for="image">Upload Item Image:</label>
+
+                <div class="file-upload-container">
+
+                    <input
+                        type="file"
+                        id="image"
+                        accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                    >
+
+                    <span
+                        id="removeFile"
+                        class="remove-file"
+                        role="button"
+                        tabindex="0"
+                        aria-label="Remove selected image"
+                        hidden
+                    >×</span>
+
+                </div>
+
+                <button type="submit">Submit Report</button>
+
+                <p id="message"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- LOST ITEMS -->
+        <section class="items-section" id="lostItems">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-eyebrow">LOOKING FOR SOMETHING?</span>
+                    <h2>Lost Items</h2>
+                </div>
+
+            </div>
+
+            <div id="lostList" class="item-list"></div>
+
+        </section>
+
+
+        <!-- FOUND ITEMS -->
+        <section class="items-section" id="foundItems">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-eyebrow">SOMETHING HAS BEEN FOUND</span>
+                    <h2>Found Items</h2>
+                </div>
+
+            </div>
+
+            <div id="foundList" class="item-list"></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer hidden>
+
+        <div class="footer-content">
+
+            <p class="footer-title">Campus Lost & Found</p>
+
+            <p>Reuniting belongings, building community.</p>
+
+            <span>SAI University · Chennai</span>
+
+        </div>
+
+    </footer>
+
+
+    <!-- EXISTING APPLICATION JAVASCRIPT -->
+    <script src="js/script.js"></script>
+
+    <script>
+        // Bottom landing page registration button
+        document
+            .getElementById("landingGetStartedBottom")
+            .addEventListener("click", showRegisterForm);
+
+
+        // ======================================
+        // AUTOMATIC PROFILE INITIALS
+        // ======================================
+
+        function updateProfileInitials() {
+
+            const initialsElement =
+                document.getElementById("profileInitials");
+
+            const profileButton =
+                document.getElementById("profileBtn");
+
+            const nameElement =
+                document.getElementById("loggedInName");
+
+            if (!initialsElement || !profileButton) {
+                return;
+            }
+
+            const fullName =
+                (nameElement?.textContent || "").trim();
+
+            if (!fullName) {
+                initialsElement.textContent = "U";
+                profileButton.hidden = true;
+                return;
+            }
+
+            const nameParts = fullName
+                .split(/\s+/)
+                .filter(Boolean);
+
+            let initials;
+
+            if (nameParts.length === 1) {
+                initials = nameParts[0]
+                    .substring(0, 1)
+                    .toUpperCase();
+            } else {
+                initials = (
+                    nameParts[0][0] +
+                    nameParts[nameParts.length - 1][0]
+                ).toUpperCase();
+            }
+
+            initialsElement.textContent = initials;
+            profileButton.title = fullName;
+            profileButton.setAttribute(
+                "aria-label",
+                "Open profile for " + fullName
+            );
+
+            profileButton.hidden = false;
+        }
+
+
+        // Watch for changes when login/session information is loaded.
+        const loggedInNameElement =
+            document.getElementById("loggedInName");
+
+        if (loggedInNameElement) {
+
+            const profileObserver = new MutationObserver(
+                updateProfileInitials
+            );
+
+            profileObserver.observe(loggedInNameElement, {
+                childList: true,
+                characterData: true,
+                subtree: true
+            });
+
+        }
+
+        // Initial check
+        updateProfileInitials();
+    </script>
+
+</body>
+</html>

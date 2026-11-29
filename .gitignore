@@ -1,0 +1,4 @@
+node_modules/
+.env
+package.json.backup
+package-lock.json.backup
